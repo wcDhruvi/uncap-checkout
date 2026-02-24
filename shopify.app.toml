@@ -1,0 +1,26 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "0b20e9203f642176adc6365b915d72ae"
+name = "Uncap Checkout"
+handle = "uncap-checkout"
+application_url = "https://uncap-checkout.gadget.app/api/shopify/install-or-render"
+embedded = true
+
+[build]
+dev_store_url = "uncap-quotes.myshopify.com"
+include_config_on_deploy = true
+
+[auth]
+redirect_urls = [
+  "https://uncap-checkout.gadget.app/api/connections/auth/shopify/callback"
+]
+
+[webhooks]
+api_version = "2025-01"
+
+  [[webhooks.subscriptions]]
+  uri = "https://uncap-checkout.gadget.app/api/webhooks/shopify"
+  compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
+
+[pos]
+embedded = false

@@ -1,0 +1,60 @@
+query Input($collectionId: [ID!], $tags: [String!]) {
+  cart {
+    buyerIdentity{
+      customer{
+        amountSpent{
+          amount
+        }
+        hasAnyTag(tags: $tags)
+      }
+      purchasingCompany{
+        company{
+          name
+          id
+        }
+      }
+    }
+    cost{
+      subtotalAmount{
+        amount
+      }
+      totalAmount{
+        amount
+      }
+    }
+    deliveryGroups {
+      deliveryAddress {
+        address1
+        city
+        countryCode
+        provinceCode
+        zip
+      }
+      selectedDeliveryOption{
+        title
+      }
+    }
+    lines {
+      merchandise {
+        ... on ProductVariant {
+          weight
+          product {
+            id
+            productType
+            vendor
+            inAnyCollection(ids: $collectionId)
+          }
+        }
+      }
+    }
+  }
+  paymentMethods {
+    id
+    name
+  }
+  paymentCustomization {
+    metafield(namespace: "$app:uncap-checkout-payment-customization", key: "uncap-checkout-function-configuration") {
+      value
+    }
+  }
+}

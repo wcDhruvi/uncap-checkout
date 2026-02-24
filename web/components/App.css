@@ -1,0 +1,105 @@
+.gadgetLogo {
+  margin: 14px auto;
+  height: 44px;
+}
+
+.d-flex {
+  display: flex;
+}
+
+.align-items-center {
+  align-items: center;
+}
+
+.justify-content-end {
+  justify-content: end;
+}
+
+.h-full {
+  height: 100%;
+}
+
+.justify-content-center {
+  justify-content: center;
+}
+
+.flex-grow-1 {
+  flex-grow: 1
+}
+
+.capitalize {
+  text-transform: capitalize;
+}
+
+/* Start Support box */
+.app_support_box {
+  width: 100%;
+  display: inline-block;
+  text-align: center;
+  line-height: 0;
+  padding: 12px 0 6px 0;
+}
+
+.app_support_box .asb_icon {
+  width: 100%;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.app_support_box .asb_icon svg {
+  width: 80px;
+}
+
+.app_support_box .asb_contain {
+  width: 100%;
+  display: inline-block;
+}
+
+.app_support_box .asb_contain h2 {
+  font-size: 24px;
+  line-height: normal;
+  font-weight: 600;
+}
+
+.app_support_box .asb_contain .asb_text {
+  width: 100%;
+  display: inline-block;
+  padding-top: 6px;
+  padding-bottom: 20px;
+}
+
+.app_support_box .asb_contain .asb_text p {
+  line-height: normal;
+  font-size: 16px;
+}
+
+.app_support_box.style2 .asb_icon {
+  margin-bottom: 16px;
+}
+
+.app_support_box.style2 .asb_icon svg {
+  width: 60px;
+}
+
+.app_support_box.style2 .asb_contain h2 {
+  font-size: 18px;
+}
+
+.app_support_box.style2 .asb_contain .asb_text {
+  padding-top: 4px;
+  padding-bottom: 16px;
+}
+
+.app_support_box.style2 .asb_contain .asb_text p {
+  font-size: 14px;
+}
+
+/* End Support box */
+
+iframe.clickup-embed {
+  height: 100%;
+  width: 100%;
+  border: 0;
+  box-shadow: none;
+  min-height: 1000px;
+}

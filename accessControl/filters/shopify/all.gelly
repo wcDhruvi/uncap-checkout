@@ -1,0 +1,3 @@
+filter ($session: Session) on allFilter [
+  where shopId == $session.shopId
+]

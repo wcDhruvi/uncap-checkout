@@ -1,0 +1,3 @@
+filter ($session: Session) on ShopifyStoreCreditAccount [
+  where ownerId == $session.shopifyCustomerId
+]
