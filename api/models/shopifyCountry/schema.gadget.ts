@@ -6,6 +6,36 @@ import type { GadgetModel } from "gadget-server";
 export const schema: GadgetModel = {
   type: "gadget/model-schema/v1",
   storageKey: "DataModel-Shopify-Country",
-  fields: {},
-  shopify: { fields: ["code", "name", "provinces", "shop", "tax"] },
+  fields: {
+    code: {
+      type: "string",
+      storageKey:
+        "ModelField-DataModel-Shopify-Country-code::FieldStorageEpoch-DataModel-Shopify-Country-code-initial",
+    },
+    name: {
+      type: "string",
+      storageKey:
+        "ModelField-DataModel-Shopify-Country-name::FieldStorageEpoch-DataModel-Shopify-Country-name-initial",
+    },
+    provinces: {
+      type: "hasMany",
+      children: {
+        model: "shopifyProvince",
+        belongsToField: "country",
+      },
+      storageKey:
+        "ModelField-DataModel-Shopify-Country-provinces::FieldStorageEpoch-DataModel-Shopify-Country-provinces-initial",
+    },
+    shop: {
+      type: "belongsTo",
+      parent: { model: "shopifyShop" },
+      storageKey:
+        "ModelField-Shopify-Country-Shop::FieldStorageEpoch-DataModel-Shopify-Country-shop_id-initial",
+    },
+    tax: {
+      type: "number",
+      storageKey:
+        "ModelField-DataModel-Shopify-Country-tax::FieldStorageEpoch-DataModel-Shopify-Country-tax-initial",
+    },
+  },
 };

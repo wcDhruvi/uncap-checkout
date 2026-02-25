@@ -39,7 +39,6 @@ const HideShippingPage = ({ data, setData, errors, onValidate }) => {
                                     value={data.title}
                                     placeholder="Example: Hide shipping methods action"
                                     onChange={handleTitleChange}
-                                    helpText={<span>Optional. Use for internal reference. Only you can see it.</span>}
                                     error={errors.title} // Show error message for title
                                 />
                             </BlockStack>

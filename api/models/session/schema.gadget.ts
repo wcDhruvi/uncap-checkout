@@ -13,5 +13,5 @@ export const schema: GadgetModel = {
       storageKey: "IJ1y_koNQgiV",
     },
   },
-  shopify: { fields: ["shop", "shopifyCustomer", "shopifySID"] },
+  shopify: { fields: ["shop", "shopifySID"] },
 };

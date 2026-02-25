@@ -41,7 +41,6 @@ const RenamePaymentPage = ({ data, setData, errors, onValidate }) => {
                   value={data.title}
                   placeholder="Example: Rename Cash on Delivery (COD) For Large Orders"
                   onChange={handleTitleChange}
-                  helpText={<span>Optional. Use for internal reference. Only you can see it.</span>}
                   error={errors.title} // Show error message for title
                 />
               </BlockStack>

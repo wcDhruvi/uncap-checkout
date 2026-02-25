@@ -14,6 +14,7 @@ const NO_CHANGES = {
 
 export function run(input) {
 
+
   const operations = [];
 
   const configuration = JSON.parse(

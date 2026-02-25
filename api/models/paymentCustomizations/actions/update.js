@@ -91,6 +91,7 @@ export const run = async ({ params, record, logger, api, connections, config }) 
               ]) {
                 metafields {
                   id
+                  value
                 }
                 userErrors {
                   message
@@ -104,7 +105,7 @@ export const run = async ({ params, record, logger, api, connections, config }) 
           }
         );
 
-        logger.info("Metafield creation response", { response: createMeta });
+        logger.info("Metafield creation response" +  JSON.stringify(createMeta) );
 
         // Check for userErrors in the metafield response
         if (createMeta.metafieldsSet.userErrors &&

@@ -15,8 +15,11 @@ redirect_urls = [
   "https://uncap-checkout.gadget.app/api/connections/auth/shopify/callback"
 ]
 
+[access_scopes]
+scopes = "read_customers, write_customers, read_customer_merge, write_customer_merge, read_checkouts, write_checkouts, read_orders, read_products, write_products, read_companies, write_companies, read_delivery_customizations, write_delivery_customizations, read_files, write_files, read_locations, read_payment_terms, read_store_credit_accounts, read_payment_customizations, write_payment_customizations, read_shipping, write_shipping, unauthenticated_read_customer_tags, unauthenticated_read_metaobjects, unauthenticated_read_product_inventory, unauthenticated_read_product_listings, unauthenticated_read_product_pickup_locations, unauthenticated_read_product_tags, unauthenticated_read_checkouts, unauthenticated_write_checkouts"
+
 [webhooks]
-api_version = "2025-01"
+api_version = "2025-04"
 
   [[webhooks.subscriptions]]
   uri = "https://uncap-checkout.gadget.app/api/webhooks/shopify"

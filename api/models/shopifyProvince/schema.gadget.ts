@@ -6,17 +6,51 @@ import type { GadgetModel } from "gadget-server";
 export const schema: GadgetModel = {
   type: "gadget/model-schema/v1",
   storageKey: "DataModel-Shopify-Province",
-  fields: {},
-  shopify: {
-    fields: [
-      "code",
-      "country",
-      "name",
-      "shop",
-      "tax",
-      "taxName",
-      "taxPercentage",
-      "taxType",
-    ],
+  fields: {
+    code: {
+      type: "string",
+      storageKey:
+        "ModelField-DataModel-Shopify-Province-code::FieldStorageEpoch-DataModel-Shopify-Province-code-initial",
+    },
+    country: {
+      type: "belongsTo",
+      parent: { model: "shopifyCountry" },
+      storageKey:
+        "ModelField-Shopify-Province-Country::FieldStorageEpoch-DataModel-Shopify-Province-country_id-initial",
+    },
+    name: {
+      type: "string",
+      storageKey:
+        "ModelField-DataModel-Shopify-Province-name::FieldStorageEpoch-DataModel-Shopify-Province-name-initial",
+    },
+    shop: {
+      type: "belongsTo",
+      parent: { model: "shopifyShop" },
+      storageKey:
+        "ModelField-Shopify-Province-Shop::FieldStorageEpoch-DataModel-Shopify-Province-shop_id-initial",
+    },
+    tax: {
+      type: "number",
+      storageKey:
+        "ModelField-DataModel-Shopify-Province-tax::FieldStorageEpoch-DataModel-Shopify-Province-tax-initial",
+    },
+    taxName: {
+      type: "string",
+      storageKey:
+        "ModelField-DataModel-Shopify-Province-tax_name::FieldStorageEpoch-DataModel-Shopify-Province-tax_name-initial",
+    },
+    taxPercentage: {
+      type: "number",
+      storageKey:
+        "ModelField-DataModel-Shopify-Province-tax_percentage::FieldStorageEpoch-DataModel-Shopify-Province-tax_percentage-initial",
+    },
+    taxType: {
+      type: "enum",
+      acceptMultipleSelections: false,
+      acceptUnlistedOptions: false,
+      options: ["normal", "harmonized", "compounded"],
+      storageKey:
+        "ModelField-DataModel-Shopify-Province-tax_type::FieldStorageEpoch-DataModel-Shopify-Province-tax_type-initial",
+    },
   },
 };
