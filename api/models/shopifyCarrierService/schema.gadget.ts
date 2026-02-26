@@ -4,7 +4,7 @@ import type { GadgetModel } from "gadget-server";
 // For more information on how to update this file http://docs.gadget.dev
 
 export const schema: GadgetModel = {
-  type: "gadget/model-schema/v1",
+  type: "gadget/model-schema/v2",
   storageKey: "DataModel-Shopify-CarrierService",
   fields: {
     carrierServiceType: {
@@ -14,6 +14,8 @@ export const schema: GadgetModel = {
       options: ["legacy", "api"],
       storageKey:
         "ModelField-DataModel-Shopify-CarrierService-carrier_service_type::FieldStorageEpoch-DataModel-Shopify-CarrierService-carrier_service_type-initial",
+      filterIndex: false,
+      searchIndex: false,
     },
     format: {
       type: "enum",
@@ -23,15 +25,18 @@ export const schema: GadgetModel = {
       options: ["json", "xml"],
       storageKey:
         "ModelField-DataModel-Shopify-CarrierService-format::FieldStorageEpoch-DataModel-Shopify-CarrierService-format-initial",
+      filterIndex: false,
+      searchIndex: false,
     },
   },
+  searchIndex: false,
   shopify: {
-    fields: [
-      "active",
-      "callbackUrl",
-      "name",
-      "serviceDiscovery",
-      "shop",
-    ],
+    fields: {
+      active: { filterIndex: false, searchIndex: false },
+      callbackUrl: { filterIndex: false, searchIndex: false },
+      name: { filterIndex: false, searchIndex: false },
+      serviceDiscovery: { filterIndex: false, searchIndex: false },
+      shop: { searchIndex: false },
+    },
   },
 };

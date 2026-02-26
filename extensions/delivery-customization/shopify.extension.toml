@@ -1,4 +1,4 @@
-api_version = "2025-04"
+api_version = "2026-01"
 
 [[extensions]]
 name = "t:name"
@@ -9,7 +9,7 @@ type = "function"
 description = "t:description"
 
   [[extensions.targeting]]
-  target = "purchase.delivery-customization.run"
+  target = "cart.delivery-options.transform.run"
   input_query = "src/run.graphql"
   export = "run"
 

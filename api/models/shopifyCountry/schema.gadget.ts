@@ -4,18 +4,22 @@ import type { GadgetModel } from "gadget-server";
 // For more information on how to update this file http://docs.gadget.dev
 
 export const schema: GadgetModel = {
-  type: "gadget/model-schema/v1",
+  type: "gadget/model-schema/v2",
   storageKey: "DataModel-Shopify-Country",
   fields: {
     code: {
       type: "string",
       storageKey:
         "ModelField-DataModel-Shopify-Country-code::FieldStorageEpoch-DataModel-Shopify-Country-code-initial",
+      filterIndex: false,
+      searchIndex: false,
     },
     name: {
       type: "string",
       storageKey:
         "ModelField-DataModel-Shopify-Country-name::FieldStorageEpoch-DataModel-Shopify-Country-name-initial",
+      filterIndex: false,
+      searchIndex: false,
     },
     provinces: {
       type: "hasMany",
@@ -31,11 +35,15 @@ export const schema: GadgetModel = {
       parent: { model: "shopifyShop" },
       storageKey:
         "ModelField-Shopify-Country-Shop::FieldStorageEpoch-DataModel-Shopify-Country-shop_id-initial",
+      searchIndex: false,
     },
     tax: {
       type: "number",
       storageKey:
         "ModelField-DataModel-Shopify-Country-tax::FieldStorageEpoch-DataModel-Shopify-Country-tax-initial",
+      filterIndex: false,
+      searchIndex: false,
     },
   },
+  searchIndex: false,
 };

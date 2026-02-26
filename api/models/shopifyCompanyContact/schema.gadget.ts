@@ -4,22 +4,23 @@ import type { GadgetModel } from "gadget-server";
 // For more information on how to update this file http://docs.gadget.dev
 
 export const schema: GadgetModel = {
-  type: "gadget/model-schema/v1",
+  type: "gadget/model-schema/v2",
   storageKey: "DataModel-Shopify-CompanyContact",
   fields: {},
+  searchIndex: false,
   shopify: {
-    fields: [
-      "company",
-      "customer",
-      "isMainContact",
-      "lifetimeDuration",
-      "locale",
-      "mainContactForCompany",
-      "roleAssignments",
-      "shop",
-      "shopifyCreatedAt",
-      "shopifyUpdatedAt",
-      "title",
-    ],
+    fields: {
+      company: { searchIndex: false },
+      customer: { searchIndex: false },
+      isMainContact: { filterIndex: false, searchIndex: false },
+      lifetimeDuration: { filterIndex: false, searchIndex: false },
+      locale: { filterIndex: false, searchIndex: false },
+      mainContactForCompany: true,
+      roleAssignments: true,
+      shop: { searchIndex: false },
+      shopifyCreatedAt: { filterIndex: false, searchIndex: false },
+      shopifyUpdatedAt: { filterIndex: false, searchIndex: false },
+      title: { filterIndex: false, searchIndex: false },
+    },
   },
 };

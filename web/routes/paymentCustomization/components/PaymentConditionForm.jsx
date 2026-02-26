@@ -498,13 +498,13 @@ const PaymentConditionForm = ({ data, setData, errors }) => {
                       {filterCondition.isProduct && <InlineStack gap='500' blockAlign="center">
                         <Text alignment='end' variant='bodyMd'>Apply When :</Text>
                         <RadioButton
-                          label="Any single line item"
+                          label="All line items"
                           checked={condition.subCondition === '1'}
                           name="subCondition"
                           onChange={() => handleUpdateConditions(index, 'subCondition', "1")}
                         />
                         <RadioButton
-                          label="All line items"
+                          label="Any single line item"
                           checked={condition.subCondition === '2'}
                           name="subCondition"
                           onChange={() => handleUpdateConditions(index, 'subCondition', "2")}

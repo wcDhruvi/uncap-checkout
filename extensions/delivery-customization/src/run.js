@@ -17,7 +17,7 @@ export function run(input) {
   const operations = [];
 
   const configuration = JSON.parse(
-      input?.deliveryCustomization?.metafield?.value ?? "{}"
+    input?.deliveryCustomization?.metafield?.value ?? "{}"
   );
 
   // Early return if no configuration or if payment customization is not active
@@ -48,15 +48,15 @@ export function run(input) {
         case 2: { // vendor
           const vendors = cart.lines.map(line => line.merchandise.product.vendor);
           const isTrue = condition === 1
-              ? values.some(val => vendors.includes(val))
-              : values.some(val => !vendors.includes(val));
+            ? values.some(val => vendors.includes(val))
+            : values.some(val => !vendors.includes(val));
           return isTrue;
         }
         case 3: { // productType
           const types = cart.lines.map(line => line.merchandise.product.productType);
           const isTrue = condition === 1
-              ? values.some(val => types.includes(val))
-              : values.some(val => !types.includes(val));
+            ? values.some(val => types.includes(val))
+            : values.some(val => !types.includes(val));
           return isTrue;
         }
         case 4: { // totalAmount
@@ -80,37 +80,37 @@ export function run(input) {
         case 7: { // countryCode
           const country = cart.deliveryGroups[0].deliveryAddress.countryCode.toLowerCase();
           const isTrue = condition === 1
-              ? values.map(v => v.toLowerCase()).includes(country)
-              : !values.map(v => v.toLowerCase()).includes(country);
+            ? values.map(v => v.toLowerCase()).includes(country)
+            : !values.map(v => v.toLowerCase()).includes(country);
           return isTrue;
         }
         case 8: { // provinceCode
           const province = cart.deliveryGroups[0].deliveryAddress.provinceCode.toLowerCase();
           const isTrue = condition === 1
-              ? values.map(v => v.toLowerCase()).includes(province)
-              : !values.map(v => v.toLowerCase()).includes(province);
+            ? values.map(v => v.toLowerCase()).includes(province)
+            : !values.map(v => v.toLowerCase()).includes(province);
           return isTrue;
         }
         case 9: { // zip
           debugger;
           const zip = cart.deliveryGroups[0].deliveryAddress.zip;
           const isTrue = condition === 1
-              ? values.includes(zip)
-              : !values.includes(zip);
+            ? values.includes(zip)
+            : !values.includes(zip);
           return isTrue;
         }
         case 10: { // city
           const city = cart.deliveryGroups[0].deliveryAddress.city.toLowerCase().replace(/\s/g, '_');
           const isTrue = condition === 1
-              ? values.map(v => v.toLowerCase()).includes(city)
-              : !values.map(v => v.toLowerCase()).includes(city);
+            ? values.map(v => v.toLowerCase()).includes(city)
+            : !values.map(v => v.toLowerCase()).includes(city);
           return isTrue;
         }
         case 11: { // hasAnyTag
           const hasTag = cart.buyerIdentity.customer.hasAnyTag;
           const isTrue = condition === 1
-              ? values.includes(String(hasTag))
-              : !values.includes(String(hasTag));
+            ? values.includes(String(hasTag))
+            : !values.includes(String(hasTag));
           return isTrue;
         }
         case 12: { // amountSpent
@@ -123,8 +123,8 @@ export function run(input) {
         case 13: { // purchasingCompany
           const company = cart.buyerIdentity.purchasingCompany.company.name;
           const isTrue = condition === 1
-              ? values.includes(company)
-              : !values.includes(company);
+            ? values.includes(company)
+            : !values.includes(company);
           return isTrue;
         }
         default:
@@ -153,18 +153,18 @@ export function run(input) {
       case 'hide':
         if (configuration.shippingMethods && configuration.shippingMethods.length > 0) {
           const matchedIds = configuration.shippingMethods
-              .map(config => {
-                return shippingMethods.find(pm =>
-                    (parseInt(config.type) === 1 && pm.title === config.oldName) ||
-                    (parseInt(config.type) === 2 && pm.title.includes(config.oldName))
-                )?.handle;
-              })
-              .filter(Boolean);
+            .map(config => {
+              return shippingMethods.find(pm =>
+                (parseInt(config.type) === 1 && pm.title === config.oldName) ||
+                (parseInt(config.type) === 2 && pm.title.includes(config.oldName))
+              )?.handle;
+            })
+            .filter(Boolean);
 
           if (matchedIds.length > 0) {
             matchedIds.map((x) => {
               operations.push({
-                hide: {
+                deliveryOptionHide: {
                   deliveryOptionHandle: x
                 }
               });
@@ -177,13 +177,13 @@ export function run(input) {
         if (configuration.shippingMethods && configuration.shippingMethods.length > 0) {
           configuration.shippingMethods.forEach(config => {
             const matched = shippingMethods.find(pm =>
-                (parseInt(config.type) === 1 && pm.title === config.oldName) ||
-                (parseInt(config.type) === 2 && pm.title.includes(config.oldName))
+              (parseInt(config.type) === 1 && pm.title === config.oldName) ||
+              (parseInt(config.type) === 2 && pm.title.includes(config.oldName))
             );
 
             if (matched) {
               operations.push({
-                rename: {
+                deliveryOptionRename: {
                   deliveryOptionHandle: matched.handle,
                   title: config.newName
                 }
@@ -201,14 +201,14 @@ export function run(input) {
           // 1. Add all matched from configuration list with correct order
           configuration.shippingMethods.forEach((config) => {
             const matched = shippingMethods.find(pm =>
-                (parseInt(config.type) === 1 && pm.title === config.oldName) ||
-                (parseInt(config.type) === 2 && pm.title.includes(config.oldName))
+              (parseInt(config.type) === 1 && pm.title === config.oldName) ||
+              (parseInt(config.type) === 2 && pm.title.includes(config.oldName))
             );
 
             if (matched) {
               matchedIds.add(matched.handle);
               operations.push({
-                move: {
+                deliveryOptionMove: {
                   deliveryOptionHandle: matched.handle,
                   index: (operations.length + 1) - 1
                 }
@@ -219,7 +219,7 @@ export function run(input) {
           shippingMethods.forEach(pm => {
             if (!matchedIds.has(pm.handle)) {
               operations.push({
-                move: {
+                deliveryOptionMove: {
                   deliveryOptionHandle: pm.handle,
                   index: (operations.length + 1) - 1
                 }

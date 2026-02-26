@@ -47,8 +47,6 @@ const ShippingTypePage = () => {
             }
         });
 
-        console.log('shippingCustomizationsRecord',shippingCustomizationsRecord)
-
         setData(shippingCustomizationsRecord)
     }
 

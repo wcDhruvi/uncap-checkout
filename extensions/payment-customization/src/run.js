@@ -163,7 +163,7 @@ export function run(input) {
           if (matchedIds.length > 0) {
             matchedIds.map((x) => {
               operations.push({
-                hide: {
+                paymentMethodHide: {
                   paymentMethodId: x
                 }
               });
@@ -182,7 +182,7 @@ export function run(input) {
 
             if (matched) {
               operations.push({
-                rename: {
+                paymentMethodRename: {
                   paymentMethodId: matched.id,
                   name: config.newName
                 }
@@ -205,7 +205,7 @@ export function run(input) {
             if (matched) {
               matchedIds.add(matched.id);
               operations.push({
-                move: {
+                paymentMethodMove: {
                   paymentMethodId: matched.id,
                   index: (operations.length + 1) - 1
                 }
@@ -217,9 +217,9 @@ export function run(input) {
           paymentMethods.forEach(pm => {
             if (!matchedIds.has(pm.id)) {
               operations.push({
-                move: {
+                paymentMethodMove: {
                   paymentMethodId: pm.id,
-                  index: (operations.length + 1) - 1
+                  index:  operations.length
                 }
               });
             }
