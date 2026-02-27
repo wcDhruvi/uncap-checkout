@@ -18,7 +18,7 @@ export const options = {
   actionType: "update",
   triggers: {
     shopify: {
-      includeFields: ["id", "productType", "vendor", "shopId"]
+      includeFields: ["id", "product_type", "vendor"]
     }
   }
 };
